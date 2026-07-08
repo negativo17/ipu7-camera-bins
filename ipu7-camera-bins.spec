@@ -7,7 +7,7 @@
 Name:           ipu7-camera-bins
 Summary:        Proprietary image processing libraries for MIPI cameras through the Intel IPU7
 Version:        0^%{date}git%{shortcommit}
-Release:        1%{?dist}
+Release:        2%{?dist}
 License:        Proprietary
 URL:            https://github.com/intel/ipu7-camera-bins
 ExclusiveArch:  x86_64
@@ -17,6 +17,7 @@ Source0:        %{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 BuildRequires:  xz
 
 Requires:       intel-vsc-firmware
+Requires:       intel-ipu8-firmware = %{version}-%{release}
 
 %description
 This provides the necessary binaries for Intel IPU7, including library and
@@ -75,5 +76,8 @@ xz %{buildroot}%{_prefix}/lib/firmware/intel/ipu/ipu8_fw.bin
 %{_prefix}/lib/firmware/intel/ipu/ipu8_fw.bin.xz
 
 %changelog
+* Wed Jul 08 2026 Simone Caronni <negativo17@gmail.com> - 0^20260617gitd235697-2
+- Depend on intel-ipu8-firmware.
+
 * Wed Jul 08 2026 Simone Caronni <negativo17@gmail.com> - 0^20260617gitd235697-1
 - First build.
