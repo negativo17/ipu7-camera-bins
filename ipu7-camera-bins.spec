@@ -1,13 +1,13 @@
-%global commit d235697c3bb41d56402d4805a7b82fdc938c077a
+%global commit adf55525ab9d370828723b1ff8bee76ed7a492e8
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20260617
+%global date 20260717
 
 %global debug_package %{nil}
 
 Name:           ipu7-camera-bins
 Summary:        Proprietary image processing libraries for MIPI cameras through the Intel IPU7
 Version:        0^%{date}git%{shortcommit}
-Release:        3%{?dist}
+Release:        1%{?dist}
 License:        Proprietary
 URL:            https://github.com/intel/ipu7-camera-bins
 ExclusiveArch:  x86_64
@@ -76,6 +76,9 @@ xz %{buildroot}%{_prefix}/lib/firmware/intel/ipu/ipu8_fw.bin
 %{_prefix}/lib/firmware/intel/ipu/ipu8_fw.bin.xz
 
 %changelog
+* Wed Aug 12 2026 Simone Caronni <negativo17@gmail.com> - 0^20260717gitadf5552-1
+- Update to latest snapshot.
+
 * Wed Jul 08 2026 Simone Caronni <negativo17@gmail.com> - 0^20260617gitd235697-3
 - Ship all Markdown documentation files.
 
