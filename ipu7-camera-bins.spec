@@ -1,6 +1,6 @@
-%global commit adf55525ab9d370828723b1ff8bee76ed7a492e8
+%global commit 0525cdfb501b56dcffbacd4e46a13c63ab0f2866
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20260717
+%global date 20261021
 
 %global debug_package %{nil}
 
@@ -76,6 +76,9 @@ xz %{buildroot}%{_prefix}/lib/firmware/intel/ipu/ipu8_fw.bin
 %{_prefix}/lib/firmware/intel/ipu/ipu8_fw.bin.xz
 
 %changelog
+* Fri Oct 30 2026 Simone Caronni <negativo17@gmail.com> - 0^20261021git0525cdf-1
+- Update to latest snapshot.
+
 * Wed Aug 12 2026 Simone Caronni <negativo17@gmail.com> - 0^20260717gitadf5552-1
 - Update to latest snapshot.
 
