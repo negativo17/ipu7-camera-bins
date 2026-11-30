@@ -1,6 +1,6 @@
-%global commit 0525cdfb501b56dcffbacd4e46a13c63ab0f2866
+%global commit c538fdcb224ab877f155726fcf4bcba6580c9d94
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global date 20261021
+%global date 20261123
 
 %global debug_package %{nil}
 
@@ -14,10 +14,9 @@ ExclusiveArch:  x86_64
 
 Source0:        %{url}/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 
-BuildRequires:  xz
-
-Requires:       intel-vsc-firmware
-Requires:       intel-ipu8-firmware = %{version}-%{release}
+# The IPU7 and IPU8 firmware is in linux-firmware:
+Requires:       intel-vsc-firmware >= 20261124
+Obsoletes:      intel-ipu8-firmware < %{version}-%{release}
 
 %description
 This provides the necessary binaries for Intel IPU7, including library and
@@ -30,16 +29,6 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 This provides the necessary header files for IPU7 development.
-
-%package -n intel-ipu8-firmware
-Summary:        Firmware for the Intel IPU8
-License:        Redistributable, no modification permitted
-BuildArch:      noarch
-Requires:       intel-vsc-firmware
-
-%description -n intel-ipu8-firmware
-This provides the firmware for the Intel IPU8, supporting MIPI cameras through
-the IPU8 on Intel platforms.
 
 %prep
 %autosetup -n %{name}-%{commit}
@@ -55,12 +44,6 @@ cp -pP lib/lib*.so* %{buildroot}%{_libdir}/
 cp -pr lib/pkgconfig %{buildroot}%{_libdir}/
 chmod 755 %{buildroot}%{_libdir}/*.so.*
 
-# IPU8 firmware, the IPU7 firmware is provided by intel-vsc-firmware
-mkdir -p %{buildroot}%{_prefix}/lib/firmware/intel/ipu
-install -p -m 0644 lib/firmware/intel/ipu/ipu8_fw.bin \
-    %{buildroot}%{_prefix}/lib/firmware/intel/ipu/
-xz %{buildroot}%{_prefix}/lib/firmware/intel/ipu/ipu8_fw.bin
-
 %files
 %license LICENSE
 %doc *.md
@@ -71,11 +54,11 @@ xz %{buildroot}%{_prefix}/lib/firmware/intel/ipu/ipu8_fw.bin
 %{_libdir}/pkgconfig/*
 %{_libdir}/*.so
 
-%files -n intel-ipu8-firmware
-%license LICENSE
-%{_prefix}/lib/firmware/intel/ipu/ipu8_fw.bin.xz
-
 %changelog
+* Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 0^20261123gitc538fdc-1
+- Update to latest snapshot.
+- Drop intel-ipu8-firmware, the IPU8 firmware is now in linux-firmware.
+
 * Fri Oct 30 2026 Simone Caronni <negativo17@gmail.com> - 0^20261021git0525cdf-1
 - Update to latest snapshot.
 
